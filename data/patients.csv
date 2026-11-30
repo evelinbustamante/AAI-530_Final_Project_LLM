@@ -1,0 +1,101 @@
+patient_id,first_name,last_name,facility,provider_id,week_of_month,weekday,cadence,last_routine_date
+P001,Carol,Jones,Sunrise Meadows Care Center,NP1,3,Monday,monthly,2026-11-16
+P002,Paul,Green,Sunrise Meadows Care Center,NP1,3,Monday,monthly,2026-11-16
+P003,Thomas,Adams,Sunrise Meadows Care Center,NP1,3,Monday,monthly,
+P004,Maria,Garcia,Sunrise Meadows Care Center,NP1,3,Monday,monthly,2026-11-16
+P005,Ralph,Green,Sunrise Meadows Care Center,NP1,3,Monday,monthly,2026-11-16
+P006,Frank,Campbell,Sunrise Meadows Care Center,NP1,3,Monday,monthly,2026-11-16
+P007,Charles,Stewart,Sunrise Meadows Care Center,NP1,3,Monday,hospice,
+P008,Arthur,Allen,Sunrise Meadows Care Center,NP1,3,Monday,monthly,
+P009,Sharon,Parker,Sunrise Meadows Care Center,NP1,2,Thursday,monthly,2026-11-12
+P010,John,Smith,Sunrise Meadows Care Center,NP1,2,Tuesday,monthly,2026-08-11
+P011,Barbara,Nelson,Oakwood Senior Living,NP1,2,Tuesday,monthly,2026-11-10
+P012,Linda,Nelson,Oakwood Senior Living,NP1,4,Monday,monthly,2026-11-23
+P013,Maria,Lopez,Oakwood Senior Living,NP1,4,Monday,monthly,2026-11-23
+P014,Robert,Stewart,Oakwood Senior Living,NP1,4,Monday,monthly,
+P015,Paul,Robinson,Oakwood Senior Living,NP1,4,Monday,monthly,2026-08-24
+P016,Daniel,Mitchell,Oakwood Senior Living,NP1,4,Monday,monthly,2026-11-23
+P017,Carol,Adams,Oakwood Senior Living,NP1,4,Monday,monthly,2026-11-23
+P018,Mary,Williams,Oakwood Senior Living,NP1,4,Monday,monthly,2026-11-23
+P019,David,Miller,Oakwood Senior Living,NP1,3,Friday,monthly,2026-08-21
+P020,Betty,Miller,Oakwood Senior Living,NP1,3,Friday,monthly,2026-11-20
+P021,Sandra,Young,Willow Creek Nursing & Rehab,NP2,3,Friday,monthly,2026-08-21
+P022,Carol,Taylor,Willow Creek Nursing & Rehab,NP2,3,Tuesday,monthly,
+P023,Helen,Walker,Willow Creek Nursing & Rehab,NP2,3,Tuesday,monthly,
+P024,Carol,White,Willow Creek Nursing & Rehab,NP2,3,Tuesday,monthly,2026-08-18
+P025,Joseph,Clark,Willow Creek Nursing & Rehab,NP2,3,Tuesday,monthly,2026-11-17
+P026,Robert,Hall,Willow Creek Nursing & Rehab,NP2,4,Tuesday,monthly,2026-09-22
+P027,Richard,Johnson,Willow Creek Nursing & Rehab,NP2,2,Friday,monthly,2026-11-13
+P028,Ralph,King,Willow Creek Nursing & Rehab,NP2,4,Tuesday,q3m,2026-09-22
+P029,Michael,Roberts,Willow Creek Nursing & Rehab,NP2,2,Friday,monthly,2026-11-13
+P030,Joseph,Williams,Willow Creek Nursing & Rehab,NP2,2,Friday,monthly,2026-09-11
+P031,Karen,Allen,Magnolia Gardens Assisted Living,NP2,4,Tuesday,monthly,2026-11-24
+P032,James,Turner,Magnolia Gardens Assisted Living,NP2,4,Tuesday,monthly,2026-11-24
+P033,Sandra,Green,Magnolia Gardens Assisted Living,NP2,2,Friday,monthly,2026-11-13
+P034,Robert,Thomas,Magnolia Gardens Assisted Living,NP2,1,Friday,monthly,2026-09-04
+P035,Charles,Edwards,Magnolia Gardens Assisted Living,NP2,1,Friday,monthly,2026-09-04
+P036,Thomas,Parker,Magnolia Gardens Assisted Living,NP2,1,Friday,monthly,2026-09-04
+P037,Susan,Roberts,Magnolia Gardens Assisted Living,NP2,1,Friday,monthly,2026-11-06
+P038,George,Morris,Magnolia Gardens Assisted Living,NP2,1,Wednesday,monthly,2026-11-04
+P039,Paul,Taylor,Magnolia Gardens Assisted Living,NP2,1,Wednesday,monthly,2026-11-04
+P040,Richard,Edwards,Magnolia Gardens Assisted Living,NP2,2,Wednesday,monthly,2026-11-11
+P041,Wei,Chen,Heritage Park Care Center,NP3,2,Wednesday,monthly,
+P042,Patricia,Miller,Heritage Park Care Center,NP3,2,Wednesday,monthly,
+P043,Barbara,Young,Heritage Park Care Center,NP3,2,Wednesday,monthly,2026-09-09
+P044,Helen,Wright,Heritage Park Care Center,NP3,1,Wednesday,monthly,2026-11-04
+P045,Ruth,Phillips,Heritage Park Care Center,NP3,2,Wednesday,monthly,
+P046,John,Jackson,Heritage Park Care Center,NP3,2,Wednesday,monthly,2026-11-11
+P047,Carol,Thompson,Heritage Park Care Center,NP3,1,Wednesday,monthly,2026-09-02
+P048,Maria,Lopez,Heritage Park Care Center,NP3,1,Wednesday,monthly,2026-11-04
+P049,Paul,Miller,Heritage Park Care Center,NP3,2,Wednesday,monthly,
+P050,Betty,Scott,Heritage Park Care Center,NP3,2,Wednesday,monthly,2026-11-11
+P051,Donna,Lewis,Riverbend Senior Residence,NP3,4,Tuesday,monthly,2026-11-24
+P052,Mary,Green,Riverbend Senior Residence,NP3,4,Wednesday,monthly,
+P053,Alice,Young,Riverbend Senior Residence,NP3,4,Wednesday,monthly,2026-11-25
+P054,Karen,Edwards,Riverbend Senior Residence,NP3,4,Thursday,monthly,2026-11-26
+P055,Dorothy,Robinson,Riverbend Senior Residence,NP3,4,Friday,monthly,2026-11-27
+P056,Thomas,Edwards,Riverbend Senior Residence,NP3,3,Friday,monthly,2026-09-18
+P057,Karen,Johnson,Riverbend Senior Residence,NP3,4,Thursday,monthly,2026-11-26
+P058,David,Carter,Riverbend Senior Residence,NP3,3,Friday,monthly,2026-11-20
+P059,Ruby,Robinson,Riverbend Senior Residence,NP3,1,Friday,monthly,2026-11-06
+P060,Alice,Stewart,Riverbend Senior Residence,NP3,2,Friday,monthly,2026-11-13
+P061,Ana,Lopez,Cedar Grove Health & Rehab,NP4,3,Thursday,monthly,2026-11-19
+P062,Nancy,Roberts,Cedar Grove Health & Rehab,NP4,2,Friday,twice_monthly,2026-11-27
+P063,Helen,Thompson,Cedar Grove Health & Rehab,NP4,4,Thursday,monthly,2026-10-22
+P064,Barbara,Wilson,Cedar Grove Health & Rehab,NP4,1,Friday,twice_monthly,2026-11-20
+P065,Thomas,Jones,Cedar Grove Health & Rehab,NP4,1,Friday,monthly,2026-11-06
+P066,Dorothy,Young,Cedar Grove Health & Rehab,NP4,1,Friday,monthly,2026-11-06
+P067,Henry,Anderson,Cedar Grove Health & Rehab,NP4,1,Friday,monthly,2026-10-02
+P068,Walter,Phillips,Cedar Grove Health & Rehab,NP4,4,Thursday,monthly,2026-08-27
+P069,Alice,Scott,Cedar Grove Health & Rehab,NP4,2,Thursday,monthly,2026-11-12
+P070,Michael,Campbell,Cedar Grove Health & Rehab,NP4,2,Thursday,monthly,2026-11-12
+P071,James,Brown,Bayou Pines Assisted Living,NP4,2,Friday,monthly,2026-11-13
+P072,Linda,Brown,Bayou Pines Assisted Living,NP4,3,Friday,monthly,2026-11-20
+P073,Frank,Miller,Bayou Pines Assisted Living,NP4,2,Friday,monthly,2026-08-14
+P074,Ruby,Young,Bayou Pines Assisted Living,NP4,3,Friday,monthly,2026-11-20
+P075,Thomas,Wright,Bayou Pines Assisted Living,NP4,2,Friday,monthly,
+P076,Betty,Campbell,Bayou Pines Assisted Living,NP4,3,Thursday,monthly,2026-10-15
+P077,Betty,Smith,Bayou Pines Assisted Living,NP4,3,Thursday,monthly,2026-08-20
+P078,Ralph,Walker,Bayou Pines Assisted Living,NP4,4,Thursday,monthly,
+P079,Alice,Evans,Bayou Pines Assisted Living,NP4,4,Friday,q2m,
+P080,Carol,Robinson,Bayou Pines Assisted Living,NP4,3,Thursday,q2m,2026-09-17
+P081,Michael,Evans,Lakeside Manor,NP5,1,Thursday,q3m,2026-09-03
+P082,Patricia,Jones,Lakeside Manor,NP5,1,Friday,monthly,
+P083,George,Edwards,Lakeside Manor,NP5,4,Thursday,monthly,2026-09-24
+P084,Sandra,Martin,Lakeside Manor,NP5,4,Friday,monthly,2026-09-25
+P085,Karen,Thomas,Lakeside Manor,NP5,1,Thursday,q2m,2026-11-05
+P086,Susan,Thomas,Lakeside Manor,NP5,1,Friday,monthly,2026-11-06
+P087,Ruby,Edwards,Lakeside Manor,NP5,4,Thursday,monthly,2026-11-26
+P088,Helen,Smith,Lakeside Manor,NP5,1,Thursday,twice_monthly,2026-11-19
+P089,Dorothy,Jones,Lakeside Manor,NP5,4,Thursday,q2m,2026-10-22
+P090,Barbara,White,Lakeside Manor,NP5,3,Thursday,monthly,2026-09-17
+P091,Nancy,White,Pinecrest Village,NP5,3,Thursday,monthly,2026-11-19
+P092,Carol,Roberts,Pinecrest Village,NP5,2,Friday,twice_monthly,2026-11-27
+P093,William,Hill,Pinecrest Village,NP5,1,Thursday,monthly,2026-10-01
+P094,Robert,Morris,Pinecrest Village,NP5,1,Thursday,monthly,2026-08-06
+P095,William,Collins,Pinecrest Village,NP5,2,Friday,monthly,2026-11-13
+P096,Thomas,Carter,Pinecrest Village,NP5,3,Friday,monthly,2026-11-20
+P097,Linda,Smith,Pinecrest Village,NP5,3,Friday,monthly,2026-11-20
+P098,Ralph,Moore,Pinecrest Village,NP5,2,Thursday,monthly,2026-11-12
+P099,Susan,Anderson,Pinecrest Village,NP5,2,Thursday,monthly,2026-11-12
+P100,Arthur,Moore,Pinecrest Village,NP5,1,Thursday,monthly,2026-11-05

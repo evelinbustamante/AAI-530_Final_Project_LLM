@@ -1,0 +1,113 @@
+appointment_id,patient_id,provider_id,facility,date,visit_type,status,source
+A0037,P038,NP2,Magnolia Gardens Assisted Living,2026-12-02,routine,scheduled,census_pattern
+A0038,P039,NP2,Magnolia Gardens Assisted Living,2026-12-02,routine,scheduled,census_pattern
+A0043,P044,NP3,Heritage Park Care Center,2026-12-02,routine,scheduled,census_pattern
+A0046,P047,NP3,Heritage Park Care Center,2026-12-02,routine,scheduled,census_pattern
+A0047,P048,NP3,Heritage Park Care Center,2026-12-02,routine,scheduled,census_pattern
+A0080,P081,NP5,Lakeside Manor,2026-12-03,routine,scheduled,census_pattern
+A0087,P088,NP5,Lakeside Manor,2026-12-03,routine,scheduled,census_pattern
+A0092,P093,NP5,Pinecrest Village,2026-12-03,routine,scheduled,census_pattern
+A0093,P094,NP5,Pinecrest Village,2026-12-03,routine,scheduled,census_pattern
+A0099,P100,NP5,Pinecrest Village,2026-12-03,routine,scheduled,census_pattern
+A0033,P034,NP2,Magnolia Gardens Assisted Living,2026-12-04,routine,scheduled,census_pattern
+A0034,P035,NP2,Magnolia Gardens Assisted Living,2026-12-04,routine,scheduled,census_pattern
+A0035,P036,NP2,Magnolia Gardens Assisted Living,2026-12-04,routine,scheduled,census_pattern
+A0036,P037,NP2,Magnolia Gardens Assisted Living,2026-12-04,routine,scheduled,census_pattern
+A0058,P059,NP3,Riverbend Senior Residence,2026-12-04,routine,scheduled,census_pattern
+A0063,P064,NP4,Cedar Grove Health & Rehab,2026-12-04,routine,scheduled,census_pattern
+A0064,P065,NP4,Cedar Grove Health & Rehab,2026-12-04,routine,scheduled,census_pattern
+A0065,P066,NP4,Cedar Grove Health & Rehab,2026-12-04,routine,scheduled,census_pattern
+A0066,P067,NP4,Cedar Grove Health & Rehab,2026-12-04,routine,scheduled,census_pattern
+A0081,P082,NP5,Lakeside Manor,2026-12-04,routine,scheduled,census_pattern
+A0085,P086,NP5,Lakeside Manor,2026-12-04,routine,scheduled,census_pattern
+A0009,P010,NP1,Sunrise Meadows Care Center,2026-12-08,routine,scheduled,census_pattern
+A0010,P011,NP1,Oakwood Senior Living,2026-12-08,routine,scheduled,census_pattern
+A0100,P002,NP1,Sunrise Meadows Care Center,2026-12-08,acute,scheduled,seeded_test_scenario
+A0101,P003,NP1,Sunrise Meadows Care Center,2026-12-08,acute,scheduled,seeded_test_scenario
+A0102,P005,NP1,Sunrise Meadows Care Center,2026-12-08,acute,scheduled,seeded_test_scenario
+A0103,P006,NP1,Sunrise Meadows Care Center,2026-12-08,acute,scheduled,seeded_test_scenario
+A0104,P008,NP1,Sunrise Meadows Care Center,2026-12-08,acute,scheduled,seeded_test_scenario
+A0105,P012,NP1,Oakwood Senior Living,2026-12-08,acute,scheduled,seeded_test_scenario
+A0106,P014,NP1,Oakwood Senior Living,2026-12-08,acute,scheduled,seeded_test_scenario
+A0107,P015,NP1,Oakwood Senior Living,2026-12-08,acute,scheduled,seeded_test_scenario
+A0108,P016,NP1,Oakwood Senior Living,2026-12-08,acute,scheduled,seeded_test_scenario
+A0109,P017,NP1,Oakwood Senior Living,2026-12-08,acute,scheduled,seeded_test_scenario
+A0110,P018,NP1,Oakwood Senior Living,2026-12-08,acute,scheduled,seeded_test_scenario
+A0111,P019,NP1,Oakwood Senior Living,2026-12-08,acute,scheduled,seeded_test_scenario
+A0112,P020,NP1,Oakwood Senior Living,2026-12-08,acute,scheduled,seeded_test_scenario
+A0039,P040,NP2,Magnolia Gardens Assisted Living,2026-12-09,routine,scheduled,census_pattern
+A0008,P009,NP1,Sunrise Meadows Care Center,2026-12-10,routine,scheduled,census_pattern
+A0068,P069,NP4,Cedar Grove Health & Rehab,2026-12-10,routine,scheduled,census_pattern
+A0069,P070,NP4,Cedar Grove Health & Rehab,2026-12-10,routine,scheduled,census_pattern
+A0097,P098,NP5,Pinecrest Village,2026-12-10,routine,scheduled,census_pattern
+A0098,P099,NP5,Pinecrest Village,2026-12-10,routine,scheduled,census_pattern
+A0026,P027,NP2,Willow Creek Nursing & Rehab,2026-12-11,routine,scheduled,census_pattern
+A0028,P029,NP2,Willow Creek Nursing & Rehab,2026-12-11,routine,scheduled,census_pattern
+A0029,P030,NP2,Willow Creek Nursing & Rehab,2026-12-11,routine,scheduled,census_pattern
+A0032,P033,NP2,Magnolia Gardens Assisted Living,2026-12-11,routine,scheduled,census_pattern
+A0061,P062,NP4,Cedar Grove Health & Rehab,2026-12-11,routine,scheduled,census_pattern
+A0070,P071,NP4,Bayou Pines Assisted Living,2026-12-11,routine,scheduled,census_pattern
+A0072,P073,NP4,Bayou Pines Assisted Living,2026-12-11,routine,scheduled,census_pattern
+A0074,P075,NP4,Bayou Pines Assisted Living,2026-12-11,routine,scheduled,census_pattern
+A0091,P092,NP5,Pinecrest Village,2026-12-11,routine,scheduled,census_pattern
+A0094,P095,NP5,Pinecrest Village,2026-12-11,routine,scheduled,census_pattern
+A0021,P022,NP2,Willow Creek Nursing & Rehab,2026-12-15,routine,scheduled,census_pattern
+A0022,P023,NP2,Willow Creek Nursing & Rehab,2026-12-15,routine,scheduled,census_pattern
+A0023,P024,NP2,Willow Creek Nursing & Rehab,2026-12-15,routine,scheduled,census_pattern
+A0024,P025,NP2,Willow Creek Nursing & Rehab,2026-12-15,routine,scheduled,census_pattern
+A0060,P061,NP4,Cedar Grove Health & Rehab,2026-12-17,routine,scheduled,census_pattern
+A0075,P076,NP4,Bayou Pines Assisted Living,2026-12-17,routine,scheduled,census_pattern
+A0076,P077,NP4,Bayou Pines Assisted Living,2026-12-17,routine,scheduled,census_pattern
+A0079,P080,NP4,Bayou Pines Assisted Living,2026-12-17,routine,scheduled,census_pattern
+A0089,P090,NP5,Lakeside Manor,2026-12-17,routine,scheduled,census_pattern
+A0090,P091,NP5,Pinecrest Village,2026-12-17,routine,scheduled,census_pattern
+A0018,P019,NP1,Oakwood Senior Living,2026-12-18,routine,scheduled,census_pattern
+A0019,P020,NP1,Oakwood Senior Living,2026-12-18,routine,scheduled,census_pattern
+A0020,P021,NP2,Willow Creek Nursing & Rehab,2026-12-18,routine,scheduled,census_pattern
+A0055,P056,NP3,Riverbend Senior Residence,2026-12-18,routine,scheduled,census_pattern
+A0057,P058,NP3,Riverbend Senior Residence,2026-12-18,routine,scheduled,census_pattern
+A0059,P060,NP3,Riverbend Senior Residence,2026-12-18,routine,scheduled,census_pattern
+A0071,P072,NP4,Bayou Pines Assisted Living,2026-12-18,routine,scheduled,census_pattern
+A0073,P074,NP4,Bayou Pines Assisted Living,2026-12-18,routine,scheduled,census_pattern
+A0095,P096,NP5,Pinecrest Village,2026-12-18,routine,scheduled,census_pattern
+A0096,P097,NP5,Pinecrest Village,2026-12-18,routine,scheduled,census_pattern
+A0001,P001,NP1,Sunrise Meadows Care Center,2026-12-21,routine,scheduled,census_pattern
+A0002,P002,NP1,Sunrise Meadows Care Center,2026-12-21,routine,scheduled,census_pattern
+A0003,P003,NP1,Sunrise Meadows Care Center,2026-12-21,routine,scheduled,census_pattern
+A0004,P004,NP1,Sunrise Meadows Care Center,2026-12-21,routine,scheduled,census_pattern
+A0005,P005,NP1,Sunrise Meadows Care Center,2026-12-21,routine,scheduled,census_pattern
+A0006,P006,NP1,Sunrise Meadows Care Center,2026-12-21,routine,scheduled,census_pattern
+A0007,P008,NP1,Sunrise Meadows Care Center,2026-12-21,routine,scheduled,census_pattern
+A0025,P026,NP2,Willow Creek Nursing & Rehab,2026-12-22,routine,scheduled,census_pattern
+A0027,P028,NP2,Willow Creek Nursing & Rehab,2026-12-22,routine,scheduled,census_pattern
+A0030,P031,NP2,Magnolia Gardens Assisted Living,2026-12-22,routine,scheduled,census_pattern
+A0031,P032,NP2,Magnolia Gardens Assisted Living,2026-12-22,routine,scheduled,census_pattern
+A0050,P051,NP3,Riverbend Senior Residence,2026-12-22,routine,scheduled,census_pattern
+A0051,P052,NP3,Riverbend Senior Residence,2026-12-23,routine,scheduled,census_pattern
+A0052,P053,NP3,Riverbend Senior Residence,2026-12-23,routine,scheduled,census_pattern
+A0053,P054,NP3,Riverbend Senior Residence,2026-12-24,routine,scheduled,census_pattern
+A0056,P057,NP3,Riverbend Senior Residence,2026-12-24,routine,scheduled,census_pattern
+A0062,P063,NP4,Cedar Grove Health & Rehab,2026-12-24,routine,scheduled,census_pattern
+A0067,P068,NP4,Cedar Grove Health & Rehab,2026-12-24,routine,scheduled,census_pattern
+A0077,P078,NP4,Bayou Pines Assisted Living,2026-12-24,routine,scheduled,census_pattern
+A0082,P083,NP5,Lakeside Manor,2026-12-24,routine,scheduled,census_pattern
+A0086,P087,NP5,Lakeside Manor,2026-12-24,routine,scheduled,census_pattern
+A0088,P089,NP5,Lakeside Manor,2026-12-24,routine,scheduled,census_pattern
+A0011,P012,NP1,Oakwood Senior Living,2026-12-28,routine,scheduled,census_pattern
+A0012,P013,NP1,Oakwood Senior Living,2026-12-28,routine,scheduled,census_pattern
+A0013,P014,NP1,Oakwood Senior Living,2026-12-28,routine,scheduled,census_pattern
+A0014,P015,NP1,Oakwood Senior Living,2026-12-28,routine,scheduled,census_pattern
+A0015,P016,NP1,Oakwood Senior Living,2026-12-28,routine,scheduled,census_pattern
+A0016,P017,NP1,Oakwood Senior Living,2026-12-28,routine,scheduled,census_pattern
+A0017,P018,NP1,Oakwood Senior Living,2026-12-28,routine,scheduled,census_pattern
+A0040,P041,NP3,Heritage Park Care Center,2027-01-06,routine,scheduled,census_pattern
+A0041,P042,NP3,Heritage Park Care Center,2027-01-06,routine,scheduled,census_pattern
+A0042,P043,NP3,Heritage Park Care Center,2027-01-06,routine,scheduled,census_pattern
+A0044,P045,NP3,Heritage Park Care Center,2027-01-06,routine,scheduled,census_pattern
+A0045,P046,NP3,Heritage Park Care Center,2027-01-06,routine,scheduled,census_pattern
+A0048,P049,NP3,Heritage Park Care Center,2027-01-06,routine,scheduled,census_pattern
+A0049,P050,NP3,Heritage Park Care Center,2027-01-06,routine,scheduled,census_pattern
+A0083,P084,NP5,Lakeside Manor,2027-01-07,routine,scheduled,census_pattern
+A0084,P085,NP5,Lakeside Manor,2027-01-07,routine,scheduled,census_pattern
+A0054,P055,NP3,Riverbend Senior Residence,2027-01-08,routine,scheduled,census_pattern
+A0078,P079,NP4,Bayou Pines Assisted Living,2027-01-08,routine,scheduled,census_pattern

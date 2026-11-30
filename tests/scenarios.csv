@@ -1,0 +1,19 @@
+scenario_id,request_text,patient_name,visit_type,today,expected_status,expected_date,expected_candidates,notes
+S01,Please set up Maria Garcia's regular visit,Maria Garcia,routine,,ok,2026-12-21,0,3rd Monday of Dec; already on the calendar
+S02,Maria Garcia has a new cough and needs to be seen,Maria Garcia,acute,,ok,2026-12-10,0,NP1 is full (15/15) on 2026-12-08 so that day is skipped
+S03,Maria Garcia is back from the hospital,Maria Garcia,hospital_followup,,ok,2026-12-10,0,Date is 9 days out so a 7-day-target warning is expected
+S04,Robert Hall fell and has a swollen ankle,Robert Hall,acute,,ok,2026-12-11,0,Nearest NP2 day at Willow Creek Nursing & Rehab
+S05,Schedule Robert Hall's routine visit,Robert Hall,routine,,ok,2026-12-22,0,Overdue patient; 4th Tuesday of Dec already scheduled
+S06,Routine visit for Wei Chen,Wei Chen,routine,,ok,2027-01-06,0,2026-12-09 is NP3 time off so the visit moves to the next NP3 day
+S07,Mr. Chen has a fever,Wei Chen,acute,,ok,2026-12-02,0,Next day NP3 visits Heritage Park Care Center
+S08,Ana Lopez needs a sick visit,Ana Lopez,acute,,ok,2026-12-04,0,1st Friday of Dec
+S09,Routine visit for Alice Evans,Alice Evans,routine,,ok,2027-01-08,0,Pattern date 2026-12-25 is Christmas and 2027-01-01 is a holiday
+S10,John Smith needs an acute visit,John Smith,acute,,blocked,,0,Already has a visit on 2026-12-08 in the same week
+S11,Book a visit for Maria Lopez,Maria Lopez,routine,,needs_human_review,,2,Two patients share this name
+S12,Can someone see Mr. Brown,Brown,acute,,needs_human_review,,2,Two patients named Brown
+S13,Acute visit for Garsia,Garsia,acute,,needs_human_review,,1,Possible typo for Garcia; staff must confirm
+S14,Schedule Thomas Rivera,Thomas Rivera,acute,,not_found,,0,Patient is not in the census
+S15,Routine visit for Charles Stewart,Charles Stewart,routine,,needs_human_review,,0,Hospice patient
+S16,Someone needs to be seen soon,,acute,,needs_human_review,,0,No patient name given
+S17,See Maria Garcia,Maria Garcia,unclear,,needs_human_review,,0,Visit type not stated
+S18,Routine visit for Ana Lopez,Ana Lopez,routine,,ok,2026-12-17,0,3rd Thursday of Dec
