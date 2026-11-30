@@ -112,3 +112,9 @@ Person C can reuse the `request_text` column as inputs for the LLM prompt tests.
 - Travel time between facilities and visit length are ignored.
 - Seeded appointments are test data, not real bookings. Thirteen acute visits on one NP1 day exist only to test the 15-visit limit.
 - The scheduler suggests dates; it never books, and staff must confirm every suggestion.
+
+## 9. Test evidence
+
+![Scheduler tests](images/scheduler_tests.png)
+
+Figure: 67 tests passing, an acute request that skips a full provider day, and a misspelled name sent to human review.
