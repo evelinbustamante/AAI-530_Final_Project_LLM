@@ -13,16 +13,18 @@ LLM converts to JSON -> safety gate -> verify date (code) -> LLM reply -> staff 
 (ADD WORKFLOW DIAGRAM )
 
 # Repository structure
-data/       Synthetic CSVs + data dictionary 
-prompts/    Prompt v1, v2, and response-writer prompt
-tests/      Unit tests + LLM test cases and results
+src/        Scheduling logic (scheduler.py), data generator, CLI demo, config
+data/       Synthetic CSVs (patients, providers, facilities, schedules, appointments, holidays)
+docs/       Data dictionary
+prompts/    Prompt v1, v2, and response-writer prompt tests
+tests/      Unit tests + scenario cases + LLM test cases and results
 examples/   Sample inputs, outputs, screenshots
 
 # Setup
 Python 3.10+
 pip install -r requirements.txt
 LLM_PROVIDER, LLM_MODEL, LLM_API_KEY (TBD)
-Run the demo: 
+Run the demo: python src/cli.py --patient "Maria Garcia" --type acute
 Run tests: python -m pytest
 Model / API
 
