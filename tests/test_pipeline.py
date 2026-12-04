@@ -162,7 +162,6 @@ def test_verifier_agrees_with_scheduler_for_every_patient(today):
     assert not unexpected, unexpected[:5]
 
 
-@pytest.mark.xfail(strict=True, reason="Data issue for Yesid: see KNOWN_SCHEDULE_GAPS")
 def test_twice_monthly_second_week_is_a_provider_visit_day():
     gaps = [d for t in (date(2026, 12, 15), date(2027, 1, 4)) for d in _disagreements(t)]
     assert not gaps, gaps
