@@ -122,9 +122,16 @@ def build_patients(raw: pd.DataFrame) -> pd.DataFrame:
 
 
 def build_schedule(patients: pd.DataFrame) -> pd.DataFrame:
-    """A provider visits a facility on every (week, weekday) pattern that any of its patients has."""
+    """A provider visits a facility on every (week, weekday) pattern that any of its patients has.
+
+    Twice-a-month patients have a second visit two weeks away from the first (1st<->3rd, 2nd<->4th),
+    so that second pattern is also a real provider visit day.
+    """
     cols = ["provider_id", "facility", "week_of_month", "weekday"]
-    return patients[cols].drop_duplicates().sort_values(cols).reset_index(drop=True)
+    second = patients[patients["cadence"] == "twice_monthly"].copy()
+    second["week_of_month"] = second["week_of_month"].map(lambda w: w + 2 if w <= 2 else w - 2)
+    both = pd.concat([patients[cols], second[cols]])
+    return both.drop_duplicates().sort_values(cols).reset_index(drop=True)
 
 
 def build_facilities(patients: pd.DataFrame) -> pd.DataFrame:

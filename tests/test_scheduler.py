@@ -296,3 +296,49 @@ def test_scenarios_file(real, row):
     if row["expected_status"] in {"blocked", "needs_human_review", "not_found"}:
         assert r["date"] is None            # never offer a date when we refuse
     assert len(r["candidates"]) == int(row["expected_candidates"])
+
+
+# ---------------- provider-day consistency (twice-monthly gap) ----------------
+def test_is_provider_pattern_day():
+    data = make_data([patient("P1", "A", "B")], [("NP1", "F1", 3, "Friday")])
+    assert s.is_provider_pattern_day("NP1", "F1", date(2026, 12, 18), data)        # 3rd Friday
+    assert not s.is_provider_pattern_day("NP1", "F1", date(2026, 12, 11), data)    # 2nd Friday
+    assert not s.is_provider_pattern_day("NP1", "F1", date(2026, 12, 25), data)    # 4th Friday
+    assert not s.is_provider_pattern_day("NP1", "F2", date(2026, 12, 18), data)    # other facility
+    assert not s.is_provider_pattern_day("NP2", "F1", date(2026, 12, 18), data)    # other provider
+    assert not s.is_provider_pattern_day("NP1", "F1", date(2026, 12, 29), data)    # 5th Tuesday never matches
+
+
+def test_routine_date_not_on_provider_day_goes_to_human_review():
+    # twice-monthly patient whose second pattern (3rd Tuesday) is missing from the provider schedule
+    p = patient("P1", "A", "B", week=1, weekday="Tuesday", cadence="twice_monthly")
+    data = make_data([p], [("NP1", "F1", 1, "Tuesday")])
+    r = s.find_slot("P1", "routine", date(2026, 6, 3), data)   # first visit (Jun 2) has passed
+    assert r["status"] == "needs_human_review" and r["date"] is None
+    assert "not a day" in r["reason"]
+
+
+def test_real_twice_monthly_second_visit_is_in_provider_schedule(real):
+    sched = {tuple(r) for r in real.provider_schedule[["provider_id", "facility", "week_of_month", "weekday"]].itertuples(index=False)}
+    twice = real.patients[real.patients["cadence"] == "twice_monthly"]
+    assert len(twice) > 0
+    for r in twice.itertuples():
+        w = int(r.week_of_month)
+        second = w + 2 if w <= 2 else w - 2
+        assert (r.provider_id, r.facility, w, r.weekday) in sched
+        assert (r.provider_id, r.facility, second, r.weekday) in sched, r.patient_id
+
+
+def test_real_all_appointments_are_on_provider_days(real):
+    for r in real.appointments.itertuples():
+        assert s.is_provider_pattern_day(r.provider_id, r.facility, s.to_date(r.date), real), r.appointment_id
+
+
+def test_real_suggested_routine_dates_are_always_provider_days(real):
+    from datetime import timedelta
+    for pid in real.patients["patient_id"]:
+        for offset in range(0, 120, 7):          # many different "today" values
+            r = s.find_slot(pid, "routine", SIMULATED_TODAY + timedelta(days=offset), real)
+            if r["status"] == "ok":
+                d = date.fromisoformat(r["date"])
+                assert s.is_provider_pattern_day(r["provider_id"], r["facility"], d, real), (pid, r["date"])

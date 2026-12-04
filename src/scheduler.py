@@ -102,6 +102,15 @@ def provider_visit_days(provider: str, facility: str, start: date, end: date,
     return sorted(days)
 
 
+def is_provider_pattern_day(provider: str, facility: str, d: date, data: ClinicData) -> bool:
+    """True if `d` falls on a week/weekday pattern on which the provider visits the facility."""
+    week = (d.day - 1) // 7 + 1
+    sched = data.provider_schedule
+    hit = sched[(sched["provider_id"] == provider) & (sched["facility"] == facility)
+                & (sched["week_of_month"] == week) & (sched["weekday"].str.lower() == calendar.day_name[d.weekday()].lower())]
+    return not hit.empty
+
+
 # ---- Constraints ----------------------------------------------------------------
 def _scheduled(data: ClinicData) -> pd.DataFrame:
     a = data.appointments
@@ -259,7 +268,7 @@ def find_slot(patient_id: str, visit_type: str, today: date, data: ClinicData,
         a = _scheduled(data)
         mine = a[(a["patient_id"] == patient_id) & (a["visit_type"] == "routine")]
         upcoming = sorted(x for x in (to_date(v) for v in mine["date"]) if x >= earliest)
-        if upcoming:
+        if upcoming and is_provider_pattern_day(provider, facility, upcoming[0], data):
             d = upcoming[0]
             return _result("ok", patient, visit_type, d, data=data, reason=
                            f"Routine visit already scheduled for {d.isoformat()} "
@@ -271,6 +280,10 @@ def find_slot(patient_id: str, visit_type: str, today: date, data: ClinicData,
         if info["note"]:
             warnings.append(info["note"])
         start = info["date"]
+        if not is_provider_pattern_day(provider, facility, start, data):
+            return _result("needs_human_review", patient, visit_type, data=data,
+                           reason=(f"The routine date {start.isoformat()} is not a day {provider} visits {facility}. "
+                                   "Staff must choose a date."))
         later = provider_visit_days(provider, facility, start,
                                     start + timedelta(days=horizon_days), data)
         # the routine date itself comes first; later visit days are fallbacks only if it is full

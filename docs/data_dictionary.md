@@ -1,10 +1,10 @@
-# Data and Scheduling Logic (Team 2)
+# Data and Scheduling Logic (Person B)
 
 ## 1. How to run it
 
 ```
 pip install -r requirements.txt
-python -m pytest -q                                   # all tests (about 67 cases)
+python -m pytest -q                                   # all tests (about 72 cases)
 python src/cli.py --patient "Maria Garcia" --type acute
 python src/cli.py --patient "Garsia" --type acute --json
 python src/prepare_data.py CENSUS.xlsx                # optional: rebuild data/ from the census structure
@@ -35,7 +35,7 @@ Facilities and providers: 100 patients, 5 providers (NP1-NP5), 10 facilities; ea
 | `data/patients.csv` | 100 | `patient_id` (P001-P100), `first_name`, `last_name`, `facility`, `provider_id`, `week_of_month` (1-4), `weekday`, `cadence` (`monthly`, `q2m`, `q3m`, `twice_monthly`, `hospice`), `last_routine_date` (YYYY-MM-DD or blank) |
 | `data/providers.csv` | 5 | `provider_id`, `provider_name` |
 | `data/facilities.csv` | 10 | `facility` (name, used as the key), `address` (fictional), `provider_id` |
-| `data/provider_schedule.csv` | 44 | `provider_id`, `facility`, `week_of_month`, `weekday`. Example: `NP1, Sunrise Meadows Care Center, 3, Monday` = 3rd Monday of every month |
+| `data/provider_schedule.csv` | 47 | `provider_id`, `facility`, `week_of_month`, `weekday` (includes the second visit pattern of twice-a-month patients). Example: `NP1, Sunrise Meadows Care Center, 3, Monday` = 3rd Monday of every month |
 | `data/appointments.csv` | 112 | `appointment_id`, `patient_id`, `provider_id`, `facility`, `date`, `visit_type` (`routine`/`acute`/`hospital_followup`), `status` (`scheduled`/`cancelled`; only `scheduled` counts), `source` (`census_pattern` or `seeded_test_scenario`) |
 | `data/holidays.csv` | 8 | `date`, `provider_id` (`ALL` or one provider), `description` |
 | `tests/scenarios.csv` | 18 | Ground truth for the scheduling step: request text, patient name, visit type, expected status/date, expected number of candidates, notes |
@@ -61,6 +61,7 @@ plus a sample NP3 time-off block on 2026-12-09 to 12-11.
   patients use two pattern weeks (1st and 3rd, or 2nd and 4th).
 - *Acute / hospital follow-up:* the first date after today when the patient's provider visits the patient's facility.
 - *Holidays and time off:* never offered. A routine date on one of them moves to the next provider visit day, with a warning.
+- *Safety check:* a routine date is only suggested if it falls on a day the provider visits that facility. Otherwise the result is `needs_human_review` and no date is given.
 - *Provider full (15):* that day is skipped, the next one is tried, and skipped days are listed in `skipped_days`.
 - *Patient already has a visit that week:* status `blocked`, with the existing visit date. The code does not search for another week.
 - *Hospice, unclear visit type, no day found, unknown or ambiguous patient:* `needs_human_review`. Name not in the data: `not_found`.
@@ -93,7 +94,7 @@ Person C can reuse the `request_text` column as inputs for the LLM prompt tests.
 
 ## 6. Assumptions to confirm with the team
 1. The sheet's `Week` + `Day` columns are the patient's routine pattern; a blank `Visit Cadence` means monthly.
-2. "Twice a month" means the pattern week plus the week two weeks later.
+2. "Twice a month" means the pattern week plus the week two weeks later (1st and 3rd, or 2nd and 4th). That second pattern is also a provider visit day in `provider_schedule.csv`.
 3. The sheet's own `Next Routine Due` formulas are not used: they were mostly hardcoded and did not match the Week/Day pattern.
 4. When an acute request hits the one-visit-per-week rule, the system reports `blocked` and leaves the decision to staff.
    About 4 in 10 acute requests are blocked on the simulated date because many patients have a routine visit that week.
@@ -117,4 +118,7 @@ Person C can reuse the `request_text` column as inputs for the LLM prompt tests.
 
 ![Scheduler tests](images/scheduler_tests.png)
 
-Figure: 67 tests passing, an acute request that skips a full provider day, and a misspelled name sent to human review.
+Figure: tests passing, an acute request that skips a full provider day, and a misspelled name sent to human review.
+
+## 10. Change history
+- **v1.1 (data gap fix):** the tests found that 3 twice-a-month patients (P062, P064, P092) had a second visit week that was missing from `provider_schedule.csv`, so the scheduler could suggest a day the provider is not at that facility. Fixes: (1) `prepare_data.py` now adds the second visit pattern of twice-a-month patients to the provider schedule (3 rows added, 47 in total); (2) the scheduler now refuses to suggest any routine date that is not a provider visit day and returns `needs_human_review`; (3) 5 regression tests were added (72 in total).
