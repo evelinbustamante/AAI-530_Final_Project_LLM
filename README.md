@@ -27,6 +27,7 @@ LLM: Claude API (Anthropic). export ANTHROPIC_API_KEY=... (optional: LLM_MODEL, 
 Run the demo: python src/cli.py --patient "Maria Garcia" --type acute
 Run the full pipeline (stub mode, no API key): python src/pipeline.py "Mrs. Garcia needs a hospital follow-up"
 Run the full pipeline with Claude: python src/pipeline.py --mode llm "Mrs. Garcia needs a hospital follow-up"
+Run the evaluation (28 test cases): python src/evaluate.py --mode stub, then python src/evaluate.py --mode llm --prompt v1 (results in results/)
 Run tests: python -m pytest
 Model / API
 
