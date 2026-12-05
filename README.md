@@ -23,9 +23,10 @@ examples/   Sample inputs, outputs, screenshots
 # Setup
 Python 3.10+
 pip install -r requirements.txt
-LLM_PROVIDER, LLM_MODEL, LLM_API_KEY (TBD)
+LLM: Claude API (Anthropic). export ANTHROPIC_API_KEY=... (optional: LLM_MODEL, default claude-haiku-5-5; PARSER_PROMPT_VERSION, default v1)
 Run the demo: python src/cli.py --patient "Maria Garcia" --type acute
 Run the full pipeline (stub mode, no API key): python src/pipeline.py "Mrs. Garcia needs a hospital follow-up"
+Run the full pipeline with Claude: python src/pipeline.py --mode llm "Mrs. Garcia needs a hospital follow-up"
 Run tests: python -m pytest
 Model / API
 
