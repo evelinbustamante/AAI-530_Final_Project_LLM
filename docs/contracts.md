@@ -52,6 +52,7 @@ The LLM only extracts. It never resolves the patient, computes a date or decides
 
 - The pipeline accepts either a Python `dict` or a JSON string. Code fences (```` ```json ````) are stripped.
 - Missing field, wrong type or a value outside the allowed list -> `needs_human` (the request is not scheduled).
+- `urgency = "urgent"` with `visit_type = "routine"` -> `needs_human` (conflicting; see section 6).
 - Extra keys are ignored.
 
 **Function Ashley provides** in `src/llm_client.py`:
@@ -139,5 +140,5 @@ reading the reply text.
 ## 6. Open decisions
 
 1. Final LLM/API for the parser and reply writer (stub mode works without one).
-2. Should `urgency = "urgent"` with `visit_type = "routine"` go to human review?
+2. ~~Should `urgency = "urgent"` with `visit_type = "routine"` go to human review?~~ **Resolved (2026-12-04): yes.** A routine date can be weeks away, which contradicts "urgent", so the pipeline returns `needs_human` without scheduling (proposed by Evelin, agreed by Yesid and Ashley).
 3. Emergency keyword list (`EMERGENCY_PATTERNS` in `src/pipeline.py`): Ashley to review with the safety tests.

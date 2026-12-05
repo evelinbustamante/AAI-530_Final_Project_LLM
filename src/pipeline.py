@@ -332,6 +332,14 @@ def run_request(text: str, data: sch.ClinicData, today: date = SIMULATED_TODAY,
         return _response(text, today, "emergency", "escalate_now", EMERGENCY_REPLY, parsed=parsed,
                          escalation_reason="Parser marked the request as an emergency.",
                          reply_source="fixed")
+    if parsed["urgency"] == "urgent" and parsed["visit_type"] == "routine":
+        # Team decision (contracts.md section 6): a routine date can be weeks away, which
+        # contradicts "urgent". In healthcare the safe choice is to let a person decide.
+        return _response(text, today, "needs_human", "review",
+                         "Needs staff review: the request sounds urgent but asks for a routine visit. "
+                         "Please decide whether the patient needs an acute visit instead.",
+                         parsed=parsed,
+                         escalation_reason="Parser output is urgent + routine (conflicting).")
 
     # 3. Schedule (code only).
     result = schedule_fn(parsed["patient_name"], parsed["visit_type"], today, data)
