@@ -10,7 +10,7 @@ AAI-530 Final Team Project - Team 3: Evelin Bustamante, Yesid Cardenas Marin, As
 
 LLM converts to JSON -> safety gate -> verify date (code) -> LLM reply -> staff confirms
 
-(ADD WORKFLOW DIAGRAM )
+![Workflow diagram](docs/workflow_diagram.png)
 
 # Repository structure
 src/        Pipeline (pipeline.py), scheduling logic (scheduler.py), data generator, CLI demo, config
