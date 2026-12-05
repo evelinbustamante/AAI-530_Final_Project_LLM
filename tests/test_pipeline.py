@@ -77,6 +77,20 @@ def test_parser_emergency_flag_also_escalates():
     assert r["status"] == "emergency" and r["reply_source"] == "fixed"
 
 
+def test_urgent_routine_conflict_goes_to_human_without_scheduling():
+    r = run("Maria Garcia needs her routine visit urgently",
+            parser=fixed_parser("Maria Garcia", "routine", "urgent"), schedule_fn=never_called)
+    assert r["status"] == "needs_human" and r["staff_action"] == "review" and r["date"] is None
+    assert "urgent" in r["escalation_reason"]
+
+
+@pytest.mark.parametrize("visit_type,urgency", [("routine", "routine"), ("acute", "urgent"),
+                                                 ("hospital_followup", "urgent"), ("acute", "routine")])
+def test_non_conflicting_combinations_are_scheduled(visit_type, urgency):
+    r = run("Maria Garcia", parser=fixed_parser("Maria Garcia", visit_type, urgency))
+    assert r["status"] in {"suggested", "already_scheduled"}
+
+
 def test_routine_requests_are_not_emergencies():
     for text in SCENARIOS["request_text"]:
         assert pl.emergency_keywords(text) == [], text
@@ -136,10 +150,8 @@ def test_verifier_catches_bad_scheduler_output(changes, failed_check):
     assert "2026" not in r["reply"]  # the unverified date is never shown
 
 
-# Twice-monthly patients whose inferred 2nd visit week (pattern week + 2, data dictionary
-# assumption 2) is NOT a day in provider_schedule.csv. Found by the cross-check below; the verifier
-# sends these dates to human review. Remove an id once the data or the assumption is fixed.
-KNOWN_SCHEDULE_GAPS = {"P062", "P064", "P092"}
+# The twice-monthly provider_schedule gap (P062, P064, P092) was fixed in PR #5, so the
+# cross-check below now covers every patient with no exceptions.
 
 
 def _disagreements(today):
@@ -158,8 +170,8 @@ def _disagreements(today):
 @pytest.mark.parametrize("today", [TODAY, date(2026, 12, 15), date(2027, 1, 4), date(2027, 2, 1)])
 def test_verifier_agrees_with_scheduler_for_every_patient(today):
     """Two independent implementations of the rules must agree on all real data."""
-    unexpected = [d for d in _disagreements(today) if d[0] not in KNOWN_SCHEDULE_GAPS]
-    assert not unexpected, unexpected[:5]
+    disagreements = _disagreements(today)
+    assert not disagreements, disagreements[:5]
 
 
 def test_twice_monthly_second_week_is_a_provider_visit_day():
