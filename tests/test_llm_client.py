@@ -142,3 +142,19 @@ def test_pipeline_api_failure_goes_to_human(monkeypatch):
     parser, writer = pl.load_hooks("llm")
     r = pl.run_request("Maria Garcia has a cough", DATA, TODAY, parser, writer)
     assert r["status"] == "needs_human" and "LLMError" in r["escalation_reason"]
+
+
+def test_v2_prompt_loads_and_examples_do_not_leak_test_cases():
+    """Few-shot examples must not reuse patients or requests from the evaluation set."""
+    import csv
+    v2 = lc.load_prompt("parser", "v2")
+    cases = list(csv.DictReader(open(ROOT / "tests" / "llm_test_cases.csv", encoding="utf-8")))
+    for c in cases:
+        assert c["request_text"] not in v2
+    last_names = {r.last_name.lower() for r in DATA.patients.itertuples()}
+    examples = [json.loads(line) for line in v2.splitlines() if line.startswith("{")]
+    assert len(examples) == 5
+    for ex in examples:
+        assert set(ex) == set(lc.PARSER_SCHEMA["properties"])
+        if ex["patient_name"]:
+            assert ex["patient_name"].split()[-1].lower() not in last_names, ex["patient_name"]
