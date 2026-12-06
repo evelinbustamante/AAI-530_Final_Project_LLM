@@ -1,17 +1,20 @@
 import sys
-sys.path.insert(0, "src")
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "src"))
 
 import gradio as gr
 import pipeline
 import scheduler
 from config import SIMULATED_TODAY
 
-data = scheduler.load_data("data")
+data = scheduler.load_data(str(ROOT / "data"))
 
 
 def handle(text):
     if not text.strip():
-        return "Type a request first.", "", ""
+        return "Type a request first.", "", "", "", gr.update(interactive=False)
     r = pipeline.run_request(text, data, SIMULATED_TODAY)
     details = f"Status: {r['status']}\nNext step for staff: {r['staff_action']}"
     if r.get("date"):
@@ -22,7 +25,8 @@ def handle(text):
         ("✅ " if c["passed"] else "❌ ") + c["check"]
         for c in (r.get("verification") or [])
     ) or "No checks ran (the request was stopped before scheduling)."
-    return r["reply"], details, checks
+    can_confirm = r["status"] in ("suggested", "already_scheduled")
+    return r["reply"], details, checks, "", gr.update(interactive=can_confirm)
 
 
 def confirm():
@@ -39,7 +43,7 @@ with gr.Blocks(title="Clinic Visit Scheduling Assistant") as demo:
     reply = gr.Textbox(label="Suggestion", lines=4)
     details = gr.Textbox(label="Status and next step", lines=3)
     checks = gr.Textbox(label="Safety checks on the date", lines=8)
-    confirm_btn = gr.Button("Staff confirms")
+    confirm_btn = gr.Button("Staff confirms", interactive=False)
     confirmed = gr.Textbox(label="Confirmation")
     gr.Examples(
         examples=["Mrs. Garcia just got back from the hospital",
@@ -47,8 +51,9 @@ with gr.Blocks(title="Clinic Visit Scheduling Assistant") as demo:
                   "Mr. Smith needs a routine visit"],
         inputs=box)
     gr.Markdown("*All data is synthetic. No real patient information. AI-assisted suggestion.*")
-    btn.click(handle, box, [reply, details, checks])
-    box.submit(handle, box, [reply, details, checks])
+    outputs = [reply, details, checks, confirmed, confirm_btn]
+    btn.click(handle, box, outputs)
+    box.submit(handle, box, outputs)
     confirm_btn.click(confirm, None, confirmed)
 
 if __name__ == "__main__":
