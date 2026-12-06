@@ -48,6 +48,7 @@ with gr.Blocks(title="Clinic Visit Scheduling Assistant") as demo:
     gr.Examples(
         examples=["Mrs. Garcia just got back from the hospital",
                   "Mr. Garcia has chest pain",
+                  "Mrs. Sardothein needs a routine visit",
                   "Mr. Smith needs a routine visit"],
         inputs=box)
     gr.Markdown("*All data is synthetic. No real patient information. AI-assisted suggestion.*")
