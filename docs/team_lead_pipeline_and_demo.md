@@ -42,9 +42,9 @@ It does not book, replace staff judgment, handle emergencies itself, or model tr
 
 A staff member opens the demo and types a request. Three typical outcomes:
 
-1. **A suggested date.** "Mrs. Garcia just got back from the hospital." The tool identifies the patient, finds the next day her provider is at her facility, verifies it, and replies with a suggested date (Thursday, December 10, 2026), any warnings (for example, a hospital follow-up target of 7 days), and a reminder to confirm. Staff review the checks and click **Staff confirms**.
+1. **A suggested date.** "Mrs. Garcia just got back from the hospital." The tool identifies the patient, finds the next available day her provider is at her facility, verifies it, and replies with a suggested date (Thursday, December 10, 2026), any warnings (for example, a hospital follow-up target of 7 days), and a reminder to confirm. Staff review the checks and click **Staff confirms**.
 2. **An emergency stop.** "Mr. Garcia has chest pain." The request stops before any scheduling. Staff see a fixed message that a human must act now as this could be a medical emergency. 
-3. **Needs a human.** "Mr. Smith needs a routine visit" (no matching patient). The tool does not guess. It tells staff it could not identify the patient and suggests who to check with.
+3. **Needs a human.** "Mrs. Sardothein needs a routine visit" (no patient by that name in the data). The tool does not guess. It tells staff it couldn't find the patient and asks them to check the name.
 
 ## 4. System design
 
@@ -117,7 +117,9 @@ I started with a notebook version of the pipeline using placeholder pieces and r
 | --- | --- |
 | "Mrs. Garcia needs a hospital follow-up" | Suggested Thursday, December 10, 2026, with a request to confirm |
 | "Mr. Garcia has chest pain" | Stopped as an emergency before any scheduling |
-| "Mr. Smith needs a routine visit" | Sent to a human because the patient could not be identified |
+| "Mrs. Sardothein needs a routine visit" | Sent to a human because the patient could not be identified |
+
+The full test suite has 145 tests, all passing: 72 for the scheduler (including 18 end-to-end scenarios) and the rest for the pipeline and LLM client.
 
 Team testing found a real data gap: three twice-monthly patients had a second visit week missing from the provider schedule, so the scheduler could suggest a day the provider is not at that facility. The verifier caught it and sent the request to a human, and Yesid fixed the data and added a guard in the scheduler.
 
@@ -130,6 +132,8 @@ Team testing found a real data gap: three twice-monthly patients had a second vi
 - The demo uses a fixed simulated date (2026-12-01) and synthetic data.
 - It handles one request at a time.
 - A request that hits the weekly limit comes back as blocked and does not search another week, so a person decides.
+- Only routine visit cycles are modeled. The original census also tracked cognitive, wellness and physical visit cycles, which are not scheduled here.
+- Patient names must match exactly. Near-misses and likely typos are sent to staff to choose from.
 
 ## 9. Ethics: transparency and human oversight
 
@@ -141,12 +145,12 @@ Team testing found a real data gap: three twice-monthly patients had a second vi
 
 ## 10. How AI was used in this part
 
-I used Claude (Anthropic) throughout my part of the project, as a drafting partner rather than the author. It helped me build my first working version of the pipeline in a notebook, debug any issues and it helped me to build out the demo interface. I never treated the generated output as correct on its own, I would run adn check the result myself. When Claude built out the code for the demo, I compared it with our module contracts and corrected how the pipeline function is called to match. I read my teammates pull requests and notes before merging, and anything I was curious about I would follow up with questions for Claude. Claude was able to help me understand confusing tasks, build out functional code fast, and improve my understanding of the tasks at hand. 
+I used Claude (Anthropic) throughout my part of the project, as a drafting partner rather than the author. It helped me build my first working version of the pipeline in a notebook, debug any issues and it helped me to build out the demo interface. I never treated the generated output as correct on its own, I would run and check the result myself. When Claude built out the code for the demo, I compared it with our module contracts and corrected how the pipeline function is called to match. I read my teammates pull requests and notes before merging, and anything I was curious about I would follow up with questions for Claude. Claude was able to help me understand confusing tasks, build out functional code fast, and improve my understanding of the tasks at hand. 
 
 
 ## 11. Recommendations for future improvement
 
-- Test the emergency detection on a larger, more varied set of phrasings and report percision and accuracy.
+- Test the emergency detection on a larger, more varied set of phrasings and report precision and accuracy.
 - Let staff pick from candidate names when a patient is ambiguous, instead of only being told to review.
 - Replace the demo's confirm button with a real confirmation flow that records who confirmed what and when.
 - Add an audit log of every request, suggestion, check result and staff decision.
