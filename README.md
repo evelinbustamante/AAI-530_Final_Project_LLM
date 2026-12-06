@@ -10,7 +10,7 @@ AAI-530 Final Team Project - Team 3: Evelin Bustamante, Yesid Cardenas Marin, As
 
 LLM converts to JSON -> safety gate -> verify date (code) -> LLM reply -> staff confirms
 
-(ADD WORKFLOW DIAGRAM )
+![Workflow diagram](docs/workflow_diagram.png)
 
 # Repository structure
 src/        Pipeline (pipeline.py), scheduling logic (scheduler.py), data generator, CLI demo, config
@@ -23,9 +23,10 @@ examples/   Sample inputs, outputs, screenshots
 # Setup
 Python 3.10+
 pip install -r requirements.txt
-LLM_PROVIDER, LLM_MODEL, LLM_API_KEY (TBD)
+LLM: Claude API (Anthropic). export ANTHROPIC_API_KEY=... (optional: LLM_MODEL, default claude-haiku-5-5; PARSER_PROMPT_VERSION, default v1)
 Run the demo: python src/cli.py --patient "Maria Garcia" --type acute
 Run the full pipeline (stub mode, no API key): python src/pipeline.py "Mrs. Garcia needs a hospital follow-up"
+Run the full pipeline with Claude: python src/pipeline.py --mode llm "Mrs. Garcia needs a hospital follow-up"
 Run tests: python -m pytest
 Model / API
 
