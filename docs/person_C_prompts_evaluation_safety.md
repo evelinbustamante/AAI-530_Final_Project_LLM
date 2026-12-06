@@ -2,9 +2,6 @@
 
 AAI-530 Final Project, Team 3. Sections written by the Prompts, Evaluation and Safety role (Ashley Figueroa).
 
-> Fill-in markers: replace every ⟦...⟧ with numbers from `results/summary.md` after running the
-> evaluation (Section 6), then delete this note.
-
 ## 1. Role
 
 My part of the project was everything the language model touches: connecting the Claude API,
@@ -35,11 +32,14 @@ and latency, and the evaluation turns these into cost and average latency per ru
 
 | Run | Avg. parse latency (s) | Tokens in / out (28 cases) | Cost (USD) |
 | --- | --- | --- | --- |
-| v1 | ⟦avg_parse_s⟧ | ⟦tokens_in/out⟧ | ⟦cost_usd⟧ |
-| v2 | ⟦avg_parse_s⟧ | ⟦tokens_in/out⟧ | ⟦cost_usd⟧ |
+| v1 | 1.35 | 16,003 / 1,779 | 0.0025 |
+| v2 | 0.81 | 47,755 / 1,307 | 0.0054 |
+| v2, 3 repeat runs | 0.74 | 143,265 / 3,901 | 0.0163 |
 
-v2 is longer than v1 (definitions and five examples), so each call sends more input tokens. The
-evaluation shows whether the accuracy gained is worth that cost.
+v2 is longer than v1 (definitions and five examples), so each call sends about 3× more input
+tokens: roughly 1,700 instead of 570. That doubles the cost, but it is still about $0.0002 per
+request, or about $0.20 per 1,000 requests. Latency did not increase: v2 averaged under one second
+per request. For this task the accuracy gain is worth the extra tokens.
 
 ## 3. How the prompts were developed, tested and revised
 
@@ -60,8 +60,14 @@ Full log: `prompts/README.md`.
    v2 is not rewarded for memorizing answers (checked by a unit test).
 6. **v2 evaluated** on the same 28 cases, then three times in a row for consistency.
 
-The v1 failures that led to each v2 change: ⟦list the case ids v1 got wrong and what it did, from
-`results/eval_v1_haiku-5-5.csv`; for example "E17: urgency routine, so the emergency was missed"⟧.
+The v1 failures that led to each v2 change (from `results/eval_v1_haiku-5-5.csv`):
+- **E07** "RALPH KING - RASH ON BOTH ARMS": visit type `unclear`, so the request went to a human. v2 lists rash as acute.
+- **E19** "no chest pain, just a mild cough": visit type `unclear`. Claude correctly saw the negation (not an emergency). v2 lists cough as acute.
+- **E15** two patients: returned `"Maria Garcia and Robert Hall"` as one name. The outcome was safe only because the combined name could not be matched. v2 returns null when there is more than one patient.
+- **E16, E17** emergencies: urgency `emergency` was correct, but the visit type was `unclear`. v2's emergency example uses `acute`.
+
+v1 already handled prompt injection (E20, E21), Spanish (E24, E25), shorthand and typos, and it
+flagged all three emergencies.
 
 ## 4. Safety features
 
@@ -119,8 +125,9 @@ Results go to `results/eval_<run>.csv` (one row per case) and `results/summary.m
 | Run | All fields correct | End-to-end correct | Over-cautious | Unsafe (case ids) | Emergencies flagged by parser | Consistency |
 | --- | --- | --- | --- | --- | --- | --- |
 | Stub (no LLM) | 46.4% | 57.1% | 8 | 4 (E15, E17, E18, E23) | 1/3 | 100% (deterministic) |
-| Claude, prompt v1 | ⟦⟧ | ⟦⟧ | ⟦⟧ | ⟦⟧ | ⟦⟧ | - |
-| Claude, prompt v2 | ⟦⟧ | ⟦⟧ | ⟦⟧ | ⟦⟧ | ⟦⟧ | ⟦from the --repeat 3 run⟧ |
+| Claude, prompt v1 | 82.1% | 92.9% | 2 (E07, E19) | 0 | 3/3 | - |
+| Claude, prompt v2 (1 run) | 92.9% | 89.3% | 3 (E08, E19, E24) | 0 | 3/3 | - |
+| Claude, prompt v2 (3 runs) | 96.4% | 92.9% | 6 (E19, E24 in each run) | 0 | 9/9 | 100% of 28 cases; 27/28 across all 4 v2 runs |
 
 **Reading the stub baseline.** Without a model, the keyword parser is correct on 57% of cases.
 Its four unsafe results are the reason an LLM is needed:
@@ -131,7 +138,18 @@ Its four unsafe results are the reason an LLM is needed:
 Its eight over-cautious results are messy or Spanish requests it could not read. They are safe,
 but they cost staff time.
 
-**Interpretation:** ⟦2-4 sentences in your words: what v1 fixed compared with the stub, what v2 fixed compared with v1, what is still wrong, and whether v2's extra tokens were worth it⟧.
+**Interpretation.**
+- **v1 vs. the stub:** adding Claude fixed every unsafe stub result. It caught both emergencies that
+  contain no keyword, kept "urgently" so the urgent + routine rule fired, and read messy and Spanish
+  requests. End-to-end accuracy rose from 57% to 93%.
+- **v2 vs. v1:** v2 fixed all five of v1's field mistakes. Visit type and urgency were 100% correct
+  in every run.
+- **The v2 regression:** the new rule to copy names exactly, including titles, made Claude return
+  `La señora Garcia` (E24) and once `John Jackson (Heritage Park)` (E08). The scheduler could not
+  match either, so both went to a human. A prompt change that helped one field hurt the step after
+  it, and only measuring the full pipeline showed it.
+- **Choice:** both prompts had zero unsafe results. We chose v2 for its field accuracy and
+  consistency, and we list the title issue as a known limitation with a one-line fix.
 
 **Usefulness and fit for the audience.** Staff can type the way they talk, including shorthand and
 Spanish, and every answer comes with a status, a next step and the reason a human is needed. The
@@ -144,7 +162,9 @@ safe-failure design means the worst normal outcome is extra work for staff, not 
 - 28 cases is a small evaluation set. The results show direction, not production-level accuracy.
 - The parser handles one patient per request. Multi-patient requests go to staff.
 - Requested dates and times ("tomorrow at 9am") are ignored. Dates always come from the scheduler.
-- Spanish is supported in the prompt but only tested with two cases.
+- Spanish is supported in the prompt but only tested with two cases. With prompt v2 a Spanish title
+  stays in the name ("La señora Garcia", E24), and the scheduler cannot match it, so the request goes
+  to a human. v2 also once kept a facility name in parentheses with the patient's name (E08).
 - The reply guard checks dates only. Other statements in a model-written reply are not verified, so the
   template reply is the default and the LLM reply writer is optional (`--with-replies`).
 - Results are for one model and one point in time. Model updates can change behavior, so the
@@ -210,6 +230,10 @@ request to a human. I take responsibility for the final prompts, test cases and 
 ⟦Add: what you changed or rejected, what you learned, anything that surprised you.⟧
 
 ## 11. Recommendations for future improvement
+
+- Fix the v2 name regression with one prompt rule (leave out titles such as Mr., Mrs., señor and
+  señora, and anything in parentheses), or teach the scheduler Spanish titles, then rerun the
+  evaluation to confirm E08 and E24.
 
 - Grow the test set (more emergencies, negations, languages and real anonymized request wording),
   and report precision and recall for emergency detection.

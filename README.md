@@ -121,11 +121,21 @@ outcome. An outcome is correct, over-cautious (sent to a human, which is safe) o
 evaluation also records consistency, tokens, latency and cost. Results are in
 `results/summary.md`, and the analysis is in `docs/person_C_prompts_evaluation_safety.md`.
 
+| Run (28 cases) | End-to-end correct | All fields correct | Unsafe | Emergencies flagged | Cost |
+| --- | --- | --- | --- | --- | --- |
+| Keyword stub (no LLM) | 57.1% | 46.4% | 4 | 1/3 | - |
+| Claude Haiku 5.5, prompt v1 | 92.9% | 82.1% | 0 | 3/3 | $0.0025 |
+| Claude Haiku 5.5, prompt v2 (3 runs) | 92.9% | 96.4% | 0 | 9/9 | $0.0054 per run |
+
+Prompt v2 gave the same answer on all 28 cases across three repeat runs. The prompt changes and the
+reasons for them are in `prompts/README.md`.
+
 # Known limitations
 - The emergency keyword list is simple: it escalates negations ("no chest pain") and relies on the model for emergencies described without keywords.
 - The evaluation set is small (28 cases) and uses one model; results show direction, not production accuracy.
 - One patient per request. Requested dates and times are ignored; dates always come from the scheduler.
 - Patient names must match the records; near-misses and likely typos go to staff to choose.
+- With prompt v2, a Spanish title ("La señora Garcia") or a facility name in parentheses can stay in the extracted name, so the patient is not matched and the request goes to staff (safe failure; fix described in `prompts/README.md`).
 - A request that hits the weekly limit is sent to staff instead of searching another week.
 - Only routine, acute and hospital follow-up visits are modeled, with no visit length or travel time.
 - The confirm button books nothing; there is no login, audit log or real calendar connection.
