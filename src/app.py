@@ -4,6 +4,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
+import os
+
 import gradio as gr
 import pipeline
 import scheduler
@@ -11,12 +13,21 @@ from config import SIMULATED_TODAY
 
 data = scheduler.load_data(str(ROOT / "data"))
 
+# Use Claude when an API key is set; otherwise the keyword stub, so the demo always runs.
+MODE = "llm" if os.environ.get("ANTHROPIC_API_KEY") else "stub"
+try:
+    parser, writer = pipeline.load_hooks(MODE)
+except ImportError:  # anthropic package not installed
+    MODE, (parser, writer) = "stub", pipeline.load_hooks("stub")
+MODE_LABEL = ("Claude API (" + os.environ.get("LLM_MODEL", "claude-haiku-5-5") + ")"
+              if MODE == "llm" else "stub mode (keyword parser, no API key)")
+
 
 def handle(text):
     if not text.strip():
         return "Type a request first.", "", "", "", gr.update(interactive=False)
-    r = pipeline.run_request(text, data, SIMULATED_TODAY)
-    details = f"Status: {r['status']}\nNext step for staff: {r['staff_action']}"
+    r = pipeline.run_request(text, data, SIMULATED_TODAY, parser, writer)
+    details = f"Status: {r['status']}\nNext step for staff: {r['staff_action']}\nParser: {MODE_LABEL}"
     if r.get("date"):
         details += f"\nVerified date: {r['date']}"
     if r.get("escalation_reason"):
@@ -51,7 +62,7 @@ with gr.Blocks(title="Clinic Visit Scheduling Assistant") as demo:
                   "Mrs. Sardothein needs a routine visit",
                   "Mr. Smith needs a routine visit"],
         inputs=box)
-    gr.Markdown("*All data is synthetic. No real patient information. AI-assisted suggestion.*")
+    gr.Markdown(f"*All data is synthetic. No real patient information. AI-assisted suggestion. Running with: {MODE_LABEL}.*")
     outputs = [reply, details, checks, confirmed, confirm_btn]
     btn.click(handle, box, outputs)
     box.submit(handle, box, outputs)
