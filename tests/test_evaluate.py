@@ -109,3 +109,11 @@ def test_llm_mode_counts_tokens_and_cost(monkeypatch):
     assert rows[0]["outcome"] == "correct" and rows[0]["llm_calls"] == 1
     s = ev.summarize(rows, "fake", "claude-haiku-5-5")
     assert s["tokens_in/out"] == "2000/200" and s["cost_usd"] == f"{(2000*0.10 + 200*0.50)/1e6:.4f}"
+
+
+def test_consistency_metric():
+    rows = [ev.run_case(c, DATA, pl.rule_parser, None, None) for c in CASES[:3]] * 2
+    assert ev.consistency(rows).startswith("100.0% of 3 cases x 2 runs")
+    changed = dict(rows[-1], status="needs_human")
+    assert ev.consistency(rows[:-1] + [changed]).startswith("66.7%")
+    assert ev.consistency(rows[:3]) == "-"

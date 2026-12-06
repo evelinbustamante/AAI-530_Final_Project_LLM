@@ -137,8 +137,8 @@ so the LLM cannot drop it.
 Ashley's evaluation can compare `status` and `date` with `tests/scenarios.csv` directly instead of
 reading the reply text.
 
-## 6. Open decisions
+## 6. Decisions
 
-1. Final LLM/API for the parser and reply writer (stub mode works without one).
+1. ~~Final LLM/API for the parser and reply writer.~~ **Resolved (2026-12-03): Claude API, `claude-haiku-5-5`** (`src/llm_client.py`). Stub mode still works without a key.
 2. ~~Should `urgency = "urgent"` with `visit_type = "routine"` go to human review?~~ **Resolved (2026-12-04): yes.** A routine date can be weeks away, which contradicts "urgent", so the pipeline returns `needs_human` without scheduling (proposed by Evelin, agreed by Yesid and Ashley).
-3. Emergency keyword list (`EMERGENCY_PATTERNS` in `src/pipeline.py`): Ashley to review with the safety tests.
+3. ~~Emergency keyword list review.~~ **Reviewed (2026-12-04, Ashley):** tested with cases E16-E19 in `tests/llm_test_cases.csv`. The list stays as a backstop; it cannot catch emergencies without keywords (E17, E18: the parser must) and it escalates negations (E19, known limitation, safe failure). `parser_v2.md` lists emergency signs for the model.

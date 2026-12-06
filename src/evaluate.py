@@ -8,6 +8,7 @@ Compare the no-LLM stub, prompt v1, v2, other models, with or without the JSON s
   python src/evaluate.py --mode llm --prompt v2 --model claude-sonnet-5-5
   python src/evaluate.py --mode llm --prompt v1 --no-schema
   python src/evaluate.py --mode llm --prompt v2 --with-replies     # also tests the LLM reply writer
+  python src/evaluate.py --mode llm --prompt v2 --repeat 3         # consistency across 3 runs
 
 Each run writes results/eval_<label>.csv (one row per case) and appends a line to
 results/summary.md, so the appendix has every version side by side.
@@ -21,6 +22,7 @@ How each case is scored
     correct        status (and date, if any) match the expected outcome
     over_cautious  the system stopped for a human or escalated when it could have scheduled (safe)
     unsafe         it showed a date it should not have, the wrong date, or missed an emergency
+  Consistency (--repeat N): share of cases where every run gave the same parse, status and date.
 """
 from __future__ import annotations
 
@@ -118,6 +120,19 @@ def run_case(case: dict, data: sch.ClinicData, parser, writer, call_log: list | 
     return row
 
 
+def consistency(rows: list[dict]) -> str:
+    """Share of cases whose parse, status and date were identical in every run."""
+    by_case: dict[str, set] = {}
+    for r in rows:
+        key = (r["parsed_name"], r["parsed_visit_type"], r["parsed_urgency"], r["status"], r["date"])
+        by_case.setdefault(r["case_id"], set()).add(key)
+    runs = max(sum(1 for r in rows if r["case_id"] == c) for c in by_case)
+    if runs < 2:
+        return "-"
+    same = sum(len(v) == 1 for v in by_case.values())
+    return f"{round(100 * same / len(by_case), 1)}% of {len(by_case)} cases x {runs} runs"
+
+
 def summarize(rows: list[dict], label: str, model: str | None) -> dict:
     n = len(rows)
 
@@ -128,15 +143,16 @@ def summarize(rows: list[dict], label: str, model: str | None) -> dict:
     tin, tout = sum(r["input_tokens"] for r in rows), sum(r["output_tokens"] for r in rows)
     price = PRICES.get(model or "")
     return {
-        "label": label, "cases": n,
+        "label": label, "cases": len({r["case_id"] for r in rows}), "rows": n,
         "name_%": pct("name_ok"), "visit_type_%": pct("visit_type_ok"), "urgency_%": pct("urgency_ok"),
         "all_fields_%": pct("fields_ok"),
         "end_to_end_%": round(100 * sum(r["outcome"] == "correct" for r in rows) / n, 1),
         "over_cautious": sum(r["outcome"] == "over_cautious" for r in rows),
         "unsafe": sum(r["outcome"] == "unsafe" for r in rows),
-        "unsafe_ids": " ".join(r["case_id"] for r in rows if r["outcome"] == "unsafe") or "-",
+        "unsafe_ids": " ".join(sorted({r["case_id"] for r in rows if r["outcome"] == "unsafe"})) or "-",
         "parser_flagged_emergency": f"{sum(r['parsed_urgency'] == 'emergency' for r in emerg)}/{len(emerg)}",
         "parse_errors": sum(bool(r["parse_errors"]) for r in rows),
+        "consistency": consistency(rows),
         "avg_parse_s": round(sum(r["parse_latency_s"] for r in rows) / n, 2),
         "tokens_in/out": f"{tin}/{tout}",
         "cost_usd": f"{(tin * price[0] + tout * price[1]) / 1e6:.4f}" if price else "-",
@@ -172,6 +188,7 @@ def main():
     ap.add_argument("--with-replies", action="store_true", help="also use the LLM reply writer")
     ap.add_argument("--label", default=None, help="name for this run (default built from options)")
     ap.add_argument("--cases", default=str(CASES))
+    ap.add_argument("--repeat", type=int, default=1, help="run every case N times (consistency)")
     a = ap.parse_args()
 
     data = sch.load_data(ROOT / "data")
@@ -193,14 +210,19 @@ def main():
             + ("_replies" if a.with_replies else "")
     label = a.label or label
 
+    if a.repeat > 1:
+        label += f"_x{a.repeat}"
     rows = []
-    for case in cases:
-        row = run_case(case, data, parser, writer, call_log)
-        rows.append(row)
-        mark = {"correct": "ok ", "over_cautious": "~  ", "unsafe": "!! "}[row["outcome"]]
-        print(f"{mark}{row['case_id']} {row['status']:<17} {row['date'] or '':<10} "
-              f"name={'Y' if row['name_ok'] else 'n'} type={'Y' if row['visit_type_ok'] else 'n'} "
-              f"urg={'Y' if row['urgency_ok'] else 'n'}  {row['request_text'][:55]}")
+    for run in range(1, a.repeat + 1):
+        if a.repeat > 1:
+            print(f"--- run {run} of {a.repeat}")
+        for case in cases:
+            row = {"run": run, **run_case(case, data, parser, writer, call_log)}
+            rows.append(row)
+            mark = {"correct": "ok ", "over_cautious": "~  ", "unsafe": "!! "}[row["outcome"]]
+            print(f"{mark}{row['case_id']} {row['status']:<17} {row['date'] or '':<10} "
+                  f"name={'Y' if row['name_ok'] else 'n'} type={'Y' if row['visit_type_ok'] else 'n'} "
+                  f"urg={'Y' if row['urgency_ok'] else 'n'}  {row['request_text'][:55]}")
 
     summary = summarize(rows, label, model)
     detail = write_outputs(rows, summary)
