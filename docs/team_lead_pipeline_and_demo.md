@@ -74,8 +74,8 @@ flowchart TD
     E --> F[5. Reply writer - LLM or template, plus guard]
     F --> G[Staff confirm. Nothing is booked.]
     B -->|emergency| H[Human review]
-    C -->|invalid or unknown patient| H
-    D -->|blocked or unclear| H
+    C -->|invalid output| H
+    D -->|unknown or ambiguous patient, blocked or unclear| H
     E -->|failed check| H
 ```
 
