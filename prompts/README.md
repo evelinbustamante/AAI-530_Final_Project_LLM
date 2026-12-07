@@ -6,7 +6,7 @@
 | `parser_v2.md` | `llm_client.parse_request` | Revised prompt: definitions, safety rules and 5 examples |
 | `reply_writer_v1.md` | `llm_client.write_reply` | Turns verified facts into a short message for staff |
 
-Choose the version with `PARSER_PROMPT_VERSION=v1` or `v2` (environment variable), or
+**v2 is the default** (the final prompt). Choose a version with `PARSER_PROMPT_VERSION=v1` or `v2` (environment variable), or
 `python src/evaluate.py --mode llm --prompt v2`.
 
 ## Design choices that apply to every version

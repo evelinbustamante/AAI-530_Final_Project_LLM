@@ -19,8 +19,12 @@ try:
     parser, writer = pipeline.load_hooks(MODE)
 except ImportError:  # anthropic package not installed
     MODE, (parser, writer) = "stub", pipeline.load_hooks("stub")
-MODE_LABEL = ("Claude API (" + os.environ.get("LLM_MODEL", "claude-haiku-5-5") + ")"
-              if MODE == "llm" else "stub mode (keyword parser, no API key)")
+if MODE == "llm":
+    import llm_client
+    _cfg = llm_client.settings()
+    MODE_LABEL = f"Claude API ({_cfg['model']}, parser prompt {_cfg['parser_prompt']})"
+else:
+    MODE_LABEL = "stub mode (keyword parser, no API key)"
 
 
 def handle(text):

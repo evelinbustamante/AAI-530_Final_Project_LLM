@@ -85,5 +85,9 @@ weekday match the verified facts; the 7-day warning was kept; the disclosure lin
 
 ## Demo screenshots
 
-Add screenshots of `python src/app.py` here (`examples/screenshots/`): a suggested date with its
-safety checks, an emergency stop, and a "needs a human" result.
+Screenshots in `examples/screenshots/`:
+
+- `Suggested_Date.png`: web demo (`python src/app.py`), "Mrs. Garcia just got back from the hospital", suggested date with all seven safety checks passing.
+- `Emergency_Stop.png`: web demo, "Mr. Garcia has chest pain", stopped before scheduling with the fixed emergency message.
+- `Unknown_Patient_needs_human.png`: web demo, "Mrs. Sardothein needs a routine visit", unknown patient sent to staff.
+- `terminal_live_run_and_results.png`: live Claude run, the evaluation summary for every version, and the test suite passing.

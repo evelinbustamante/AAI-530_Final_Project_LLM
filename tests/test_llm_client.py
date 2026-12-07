@@ -58,10 +58,10 @@ def test_parse_request_sends_prompt_request_and_schema(monkeypatch):
     req = fake.requests[0]
     assert json.loads(out) == PARSED
     assert req["model"] == "claude-haiku-5-5"
-    assert req["system"] == lc.load_prompt("parser", "v1")
+    assert req["system"] == lc.load_prompt("parser", "v2")   # v2 is the default
     assert "<request>\nMaria Garcia is back from the hospital\n</request>" in req["messages"][0]["content"]
     assert req["output_config"]["format"]["schema"] == lc.PARSER_SCHEMA
-    assert lc.CALL_LOG[0]["input_tokens"] == 120 and lc.CALL_LOG[0]["prompt_version"] == "v1"
+    assert lc.CALL_LOG[0]["input_tokens"] == 120 and lc.CALL_LOG[0]["prompt_version"] == "v2"
 
 
 def test_schema_matches_the_pipeline_contract():
@@ -76,7 +76,9 @@ def test_settings_from_environment(monkeypatch):
     fake = use(monkeypatch, FakeClient(json.dumps(PARSED)))
     monkeypatch.setenv("LLM_MODEL", "claude-sonnet-5-5")
     monkeypatch.setenv("USE_JSON_SCHEMA", "0")
+    monkeypatch.setenv("PARSER_PROMPT_VERSION", "v1")      # v1 stays available for comparison
     lc.parse_request("x")
+    assert fake.requests[0]["system"] == lc.load_prompt("parser", "v1")
     assert fake.requests[0]["model"] == "claude-sonnet-5-5"
     assert "output_config" not in fake.requests[0]
     assert "Return only the JSON object." in fake.requests[0]["messages"][0]["content"]
@@ -158,3 +160,4 @@ def test_v2_prompt_loads_and_examples_do_not_leak_test_cases():
         assert set(ex) == set(lc.PARSER_SCHEMA["properties"])
         if ex["patient_name"]:
             assert ex["patient_name"].split()[-1].lower() not in last_names, ex["patient_name"]
+

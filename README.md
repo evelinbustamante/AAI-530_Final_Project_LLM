@@ -71,7 +71,7 @@ python -m pytest
 | Python packages in `requirements.txt` | Yes | pandas, openpyxl, pytest, gradio, anthropic |
 | `ANTHROPIC_API_KEY` | Only for Claude mode | Claude API key from https://platform.claude.com. Never commit it (`.env` is in `.gitignore`). |
 | `LLM_MODEL` | No | Default `claude-haiku-5-5` |
-| `PARSER_PROMPT_VERSION` | No | `v1` (default) or `v2` |
+| `PARSER_PROMPT_VERSION` | No | `v2` (default, the final prompt) or `v1` (baseline, for comparison) |
 | `REPLY_PROMPT_VERSION` | No | `v1` (default) |
 | `USE_JSON_SCHEMA` | No | `1` (default) sends a JSON schema with each parser call; `0` turns it off |
 
@@ -149,6 +149,7 @@ reasons for them are in `prompts/README.md`.
 | `docs/person_C_prompts_evaluation_safety.md` | LLM integration, prompts, test cases, evaluation results, safety, ethics (Ashley) |
 | `docs/contracts.md` | Module interfaces and team decisions |
 | `docs/data_dictionary.md` | Every data file and field |
+| `docs/appendix_prompts_and_testing.md` | Appendix: prompts, test cases, evaluation criteria, results, selected outputs |
 | `prompts/README.md` | Prompt development, testing and revision log |
 | `examples/sample_outputs.md` | Real outputs in stub mode and Claude mode |
 
