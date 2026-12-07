@@ -1,5 +1,5 @@
 # AAI-530_Final_Project_LLM
-AI-Assisted Clinic Visit Scheduling Assistant 
+AI-Assisted Clinical Visit Scheduling Assistant 
 
 AAI-530 Final Team Project - Team 3: Evelin Bustamante, Yesid Cardenas Marin, Ashley Figueroa
 
