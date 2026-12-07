@@ -10,7 +10,7 @@ checked by code afterwards (pipeline.validate_parsed and pipeline.guard_reply).
 Settings (environment variables):
   ANTHROPIC_API_KEY        required in llm mode (never commit it; .env is in .gitignore)
   LLM_MODEL                default claude-haiku-5-5
-  PARSER_PROMPT_VERSION    default v1  -> prompts/parser_v1.md
+  PARSER_PROMPT_VERSION    default v2  -> prompts/parser_v2.md (final prompt; v1 kept for comparison)
   REPLY_PROMPT_VERSION     default v1  -> prompts/reply_writer_v1.md
   USE_JSON_SCHEMA          default 1   (0 = plain-text JSON, for a with/without-schema comparison)
 
@@ -52,7 +52,7 @@ class LLMError(RuntimeError):
 def settings() -> dict:
     return {
         "model": os.environ.get("LLM_MODEL", DEFAULT_MODEL),
-        "parser_prompt": os.environ.get("PARSER_PROMPT_VERSION", "v1"),
+        "parser_prompt": os.environ.get("PARSER_PROMPT_VERSION", "v2"),
         "reply_prompt": os.environ.get("REPLY_PROMPT_VERSION", "v1"),
         "use_schema": os.environ.get("USE_JSON_SCHEMA", "1") != "0",
     }

@@ -182,7 +182,7 @@ def write_outputs(rows: list[dict], summary: dict, out_dir: Path = RESULTS) -> P
 def main():
     ap = argparse.ArgumentParser(description="Score the pipeline on tests/llm_test_cases.csv")
     ap.add_argument("--mode", choices=["stub", "llm"], default="stub")
-    ap.add_argument("--prompt", default="v1", help="parser prompt version (prompts/parser_<v>.md)")
+    ap.add_argument("--prompt", default="v2", help="parser prompt version (prompts/parser_<v>.md)")
     ap.add_argument("--model", default=None, help="Claude model id (default: llm_client default)")
     ap.add_argument("--no-schema", action="store_true", help="ask for JSON in text instead of a schema")
     ap.add_argument("--with-replies", action="store_true", help="also use the LLM reply writer")
