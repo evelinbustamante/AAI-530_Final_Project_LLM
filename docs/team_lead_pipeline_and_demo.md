@@ -13,7 +13,7 @@ Three principles shaped the design:
 
 - **The tool suggests. People decide.** It never books anything. Staff confirm every booking.
 - **The LLM handles language. Code handles anything that must be kept deterministic.** The model reads the request and writes the reply. All dates and rules come from code to limit chances of hallucination from deterministic tasks. 
-- **Unclear means a human.** Unknown patients, ambiguous names, unclear visit types, blocked requests and emergency-sounding requests are sent to a person, never guessed.
+- **Unclear means a human.** Unknown patients, ambiguous names, unclear visit types, conflicting requests (urgent but routine), blocked requests and emergency-sounding requests are sent to a person, never guessed.
 
 ## 2. Users
 
@@ -74,7 +74,7 @@ flowchart TD
     E --> F[5. Reply writer - LLM or template, plus guard]
     F --> G[Staff confirm. Nothing is booked.]
     B -->|emergency| H[Human review]
-    C -->|invalid output| H
+    C -->|invalid output or urgent + routine conflict| H
     D -->|unknown or ambiguous patient, blocked or unclear| H
     E -->|failed check| H
 ```
@@ -90,6 +90,8 @@ Until the LLM parser existed, a keyword-based stub parser (`rule_parser`) ran th
 **Reply guard.** If the LLM's reply mentions a date that is not in the facts it was given, gives the wrong weekday, or omits the suggested date, the pipeline discards it and uses a template reply. The disclosure line is added by code, so the model cannot drop it.
 
 **Emergency handling.** Emergency language is checked twice: by a keyword backstop before any model is called, and by the parser's `urgency` field. Either one stops the request and shows fixed text. Emergencies never reach the reply writer.
+
+**Conflicting requests.** If the parser returns `urgency = "urgent"` with `visit_type = "routine"`, the pipeline stops before scheduling and sends the request to a person. A routine date can be weeks away, which contradicts “urgent”, so in a healthcare setting a human decides whether the patient needs an acute visit instead. This was a team decision (see docs/contracts.md, section 6).
 
 **Minimum necessary data.** The reply writer receives only what it needs (name, visit type, date, provider, facility, warnings, reason), not patient IDs or full census rows.
 
@@ -119,7 +121,7 @@ I started with a notebook version of the pipeline using placeholder pieces and r
 | "Mr. Garcia has chest pain" | Stopped as an emergency before any scheduling |
 | "Mrs. Sardothein needs a routine visit" | Sent to a human because the patient could not be identified |
 
-The full test suite has 145 tests, all passing: 72 for the scheduler (including 18 end-to-end scenarios) and the rest for the pipeline and LLM client.
+The full test suite has 190 tests, all passing: 72 for the scheduler (including 18 end-to-end scenarios) and the rest for the pipeline and LLM client.
 
 Team testing found a real data gap: three twice-monthly patients had a second visit week missing from the provider schedule, so the scheduler could suggest a day the provider is not at that facility. The verifier caught it and sent the request to a human, and Yesid fixed the data and added a guard in the scheduler.
 
