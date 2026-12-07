@@ -217,17 +217,29 @@ text to a third party. Before real use, the clinic would need:
 
 ## 10. How AI was used in this part
 
-> Draft for Ashley to rewrite in her own words.
+I used Claude (Anthropic) as a development partner throughout my part of the project, following the
+course's AIAS Level 4 guidance. Claude drafted the first version of `llm_client.py`, the v1 and v2
+prompts, the test cases and the evaluation script.
 
-I used Claude (Anthropic) as a development partner throughout my part, under the course's AIAS
-Level 4 guidance. Claude drafted the first version of `llm_client.py`, the v1 and v2 prompts, the
-test cases and the evaluation script. I reviewed each piece and ran it myself, and I changed or rejected
-suggestions when they did not match our contract or my understanding. I verified the API details (model
-name, structured outputs, pricing) against Anthropic's documentation, and I ran the live tests on
-my own machine. Claude also helped me debug a real setup problem: the first API call failed because of
-a library version conflict in my Anaconda environment, and the pipeline failed safely by sending the
-request to a human. I take responsibility for the final prompts, test cases and results.
-⟦Add: what you changed or rejected, what you learned, anything that surprised you.⟧
+I checked Claude's work the same way I have for every module assignment: I reviewed all the code,
+outputs and results, and I ran my own tests on my local Mac setup.
+
+Since this is a group project, I also reviewed how Claude's work affected my teammates. A cross-check
+Claude wrote caught a gap in Yesid's data, and he accepted and implemented the recommended fix. I
+chose to stop at v2 instead of taking Claude's suggestion to do a v3 round before the deadline. I also
+accidentally pushed screenshots that were not relevant to the assignment, and I removed them from the
+repository.
+
+Claude also helped me debug a real setup problem: my first API calls failed because of a library
+version conflict in my Anaconda environment. The pipeline failed safely and sent every request to a
+human instead of guessing. Seeing the safety design work during a real failure made me trust it more
+than any test.
+
+What surprised me was how well v1 performed. It was much better than I expected, and v2 was an
+improvement on top of it. v2 also introduced a small regression with Spanish titles, which we
+documented as a known limitation.
+
+I take responsibility for the final prompts, test cases and results.
 
 ## 11. Recommendations for future improvement
 
